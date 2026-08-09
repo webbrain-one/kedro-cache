@@ -68,7 +68,7 @@ class KedroCacheHook:
         context.__setattr__("cache_config", cache_config)
 
         # store in catalog for further reuse
-        context.catalog._data_sets[CACHE_CONFIG_KEY] = MemoryDataSet(cache_config)
+        context.catalog.register(CACHE_CONFIG_KEY, MemoryDataSet(cache_config))
 
     @hook_impl
     def before_node_run(
